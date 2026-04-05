@@ -1,0 +1,9 @@
+{
+  "name": "http-pulse",
+  "version": "1.0.0",
+  "description": "Lightning Fast HTTP Status Checker API",
+  "scripts": {
+    "build": "echo 'Edge functions - no build needed'"
+  },
+  "dependencies": {}
+}

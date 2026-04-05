@@ -1,0 +1,155 @@
+{
+  "name": "HTTP Pulse",
+  "tagline": "Lightning Fast HTTP Status Checker API",
+  "slug": "http-pulse",
+  "version": "1.0.0",
+  "price": "$14 one-time",
+  "mvp_complexity": "1 cycle",
+  "target_audience": ["developer", "qa_engineer", "seo_specialist", "content_manager"],
+  "problem": "Website'ın durumunu kontrol etmek için curl/script yazmak zor. Status code, redirect chain, response time öğrenmek istiyorlar. Bulk URL check yapmak lazım (404 tespiti). Basit, hızlı HTTP check API'si yok",
+  "solution": "Vercel Edge + native fetch() ile HTTP status checker API. Status code, redirect chain, response time, headers. Bulk URL check (50 URL)",
+  "tech_stack": {
+    "runtime": "Vercel Edge Functions",
+    "http_client": "native fetch()",
+    "cache": "Vercel KV",
+    "payment": "Stripe"
+  },
+  "api": {
+    "base_url": "https://httppulse.io/",
+    "endpoints": [
+      {
+        "path": "/api/check",
+        "method": "GET",
+        "description": "Check single URL",
+        "parameters": {
+          "url": {
+            "type": "string",
+            "required": true,
+            "example": "https://example.com"
+          },
+          "method": {
+            "type": "string",
+            "enum": ["GET", "HEAD", "POST", "PUT", "DELETE"],
+            "default": "HEAD"
+          },
+          "followRedirects": {
+            "type": "boolean",
+            "default": true
+          },
+          "timeout": {
+            "type": "number",
+            "default": 10000,
+            "max": 30000
+          }
+        },
+        "response": {
+          "url": "https://example.com",
+          "finalUrl": "https://example.com/",
+          "statusCode": 200,
+          "statusText": "OK",
+          "ok": true,
+          "redirects": 1,
+          "redirectChain": [
+            {"url": "https://example.com", "status": 301}
+          ],
+          "responseTime": 245,
+          "contentType": "text/html; charset=utf-8",
+          "contentLength": 1024,
+          "headers": {
+            "server": "nginx",
+            "cache-control": "max-age=3600"
+          },
+          "timestamp": "2026-04-05T12:00:00Z"
+        }
+      },
+      {
+        "path": "/api/batch",
+        "method": "POST",
+        "description": "Check multiple URLs",
+        "body": {
+          "urls": {
+            "type": "array",
+            "maxItems": 50,
+            "items": "string"
+          },
+          "method": "string (default: HEAD)"
+        },
+        "response": {
+          "results": [
+            {
+              "url": "https://example.com",
+              "statusCode": 200,
+              "ok": true,
+              "responseTime": 245
+            },
+            {
+              "url": "https://example.com/broken",
+              "statusCode": 404,
+              "ok": false,
+              "responseTime": 120
+            }
+          ],
+          "summary": {
+            "total": 2,
+            "successful": 1,
+            "failed": 1,
+            "averageResponseTime": 182
+          }
+        }
+      },
+      {
+        "path": "/api/sitemap-check",
+        "method": "GET",
+        "description": "Check all URLs in sitemap",
+        "parameters": {
+          "sitemapUrl": "string (required)"
+        },
+        "response": {
+          "sitemap": "https://example.com/sitemap.xml",
+          "urlsChecked": 25,
+          "results": [
+            {"url": "...", "statusCode": 200}
+          ],
+          "brokenUrls": [],
+          "summary": {"ok": 25, "errors": 0}
+        }
+      }
+    ]
+  },
+  "competitors": [
+    {"name": "httpstatus.io", "price": "Free", "pros": ["Simple"], "cons": ["Manual only", "No API"]},
+    {"name": "Postman", "price": "Free", "pros": ["Full featured"], "cons": ["Complex", "Overkill"]},
+    {"name": "Pingdom", "price": "$15/month", "pros": ["Monitoring"], "cons": ["Monthly cost", "Monitoring focused"]}
+  ],
+  "advantage": "One-time $14 vs monthly. Fast Edge response. Bulk checking. Simple API.",
+  "features": [
+    "Single URL check",
+    "Bulk URL check (50)",
+    "Redirect chain tracking",
+    "Response time measurement",
+    "Headers retrieval",
+    "Sitemap check",
+    "Method support (GET, HEAD, POST)",
+    "Timeout control"
+  ],
+  "use_cases": [
+    "Broken link checking",
+    "SEO audit",
+    "API health checks",
+    "Redirect validation",
+    "Performance monitoring",
+    "Sitemap validation"
+  ],
+  "estimated_revenue": {
+    "conservative": "60 sales/month = $840",
+    "moderate": "120 sales/month = $1,680",
+    "optimistic": "200 sales/month = $2,800"
+  },
+  "why_best": [
+    "Native fetch() - no deps",
+    "Fastest implementation",
+    "Lowest price ($14)",
+    "Every dev needs this",
+    "1 cycle MVP"
+  ]
+}

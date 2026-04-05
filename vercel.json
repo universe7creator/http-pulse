@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "api/**/*.js", "use": "@vercel/node" },
+    { "src": "public/**", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/api/health", "dest": "/api/health.js" },
+    { "src": "/api/check", "dest": "/api/check.js" },
+    { "src": "/api/batch", "dest": "/api/batch.js" },
+    { "src": "/api/sitemap-check", "dest": "/api/sitemap-check.js" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}

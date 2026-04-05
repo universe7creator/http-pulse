@@ -1,0 +1,10 @@
+{
+  "name": "HTTP Pulse",
+  "slug": "http-pulse",
+  "tagline": "Lightning Fast HTTP Status Checker API",
+  "price": "$14",
+  "pricing_model": "one-time",
+  "url": "https://http-pulse.vercel.app",
+  "status": "building",
+  "version": "1.0.0"
+}
