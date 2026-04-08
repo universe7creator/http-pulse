@@ -2,9 +2,12 @@
   "name": "HTTP Pulse",
   "slug": "http-pulse",
   "tagline": "Lightning Fast HTTP Status Checker API",
-  "price": "$14",
+  "price": "9",
   "pricing_model": "one-time",
   "url": "https://http-pulse.vercel.app",
-  "status": "building",
-  "version": "1.0.0"
+  "status": "live",
+  "version": "1.0.0",
+  "deployed_at": "2026-04-05",
+  "vercel_url": "https://http-pulse-87b1zahur-madnessqws-projects.vercel.app",
+  "lemonsqueezy_checkout_url": "https://profitbridge.lemonsqueezy.com/checkout/buy/73633660-cd30-4599-adb1-61700d9505cd"
 }
